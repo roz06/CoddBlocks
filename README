@@ -1,0 +1,37 @@
+File outline
+
+The project is a Windows Forms C# game targeting .NET Framework 4.0.
+
+CoddBlock.csproj — project settings and the list of compiled source files.
+build.ps1 — builds with MSBuild, with a C# compiler fallback.
+src/Program.cs — application entry point; --test runs the self-tests.
+src/Models.cs — game data types: levels, shapes, links, modes, and level progress.
+src/LevelData.cs — curriculum: all 11 level definitions, shape requirements, label banks, and required connections.
+src/BlueprintEngine.cs — gameplay rules: placement, snapping, links, diagram validation, completion, and star ratings.
+src/MainForm.cs — window, input handling, screen flow, and level progression.
+src/Renderer.cs — gameplay layout and drawing.
+src/WelcomeRenderer.cs — welcome, settings, and level-select screens.
+src/SelfTests.cs — built-in tests.
+bin/ and obj/ — generated build output and intermediate files; normally not where game logic is changed.
+
+- Win conditions for each level are defined in LevelData.cs
+- GetAllLevels() creates each level
+- Each PopulateNameBank() call supplies the allowed labels and exact required label pairs
+- The shared win-condition check is in BlueprintEngine.cs
+- In Challenge mode, a level completes only where:
+    - The diagram has exactly the required number of each shape kind
+    - Every shape has a unique label from that level's word bank, matching its shape kind.
+    - All required label pairs are connected, and there are no extra links.
+    - Links follow the ERD rules: relationships connect to at least two entities; attributes attach to entities or relationships; and the full diagram is connected.
+    - Entity-relationship links have cardinality set at both ends. Weak-entity/identifying-relationship links require total participation
+- Each required entity-relationship link now has expected values in LevelData.cs; BlueprintEngine.cs checks both endpoints again the linked labels, regardless of link direction. The required-links panel in Renderer.cs shows the expected values.
+
+scr/
+Program.cs - application entry point and --test mode
+MainForm.cs - main WinForms window, menus, mouse controls, and screen navigation
+Models.cs - shared types such as shapes, levels, connections, and progress
+LevelData.cs - curriculum, levell requirements, names, and scenarios
+BlueprintEngine.cs - core game logic, placement, snapping links, undo, and validation
+Renderer.cs - gameplay drawing and layout calculations
+WelcomeRenderer.cs - welcome, settings, and level-selection screens
+SelfTests.cs - built-in automated tests
